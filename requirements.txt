@@ -1,0 +1,1 @@
+SQLAlchemy>=2.0,<3.0\npsycopg2-binary>=2.9,<3.0\npython-dotenv>=1.0,<2.0\n
