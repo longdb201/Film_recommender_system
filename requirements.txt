@@ -1,1 +1,8 @@
-SQLAlchemy>=2.0,<3.0\npsycopg2-binary>=2.9,<3.0\npython-dotenv>=1.0,<2.0\n
+SQLAlchemy>=2.0,<3.0
+psycopg2-binary>=2.9,<3.0
+python-dotenv>=1.0,<2.0
+fastapi
+uvicorn[standard]
+pydantic[email]
+PyJWT
+pwdlib[argon2]
