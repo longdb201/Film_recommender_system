@@ -27,7 +27,7 @@ class Movie(Base):
     )
 
     title: Mapped[str] = mapped_column(
-        String,
+        String(255),
         nullable=False,
     )
 

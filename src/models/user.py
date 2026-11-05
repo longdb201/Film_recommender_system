@@ -1,5 +1,5 @@
-
 from sqlalchemy import (
+    CheckConstraint,
     BigInteger,
     SmallInteger,
     String,
@@ -14,7 +14,13 @@ from src.models.base import Base
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = {"schema": "core"}
+    __table_args__ = (
+        CheckConstraint(
+            "user_type IN ('MOVIELENS', 'APP', 'SIMULATOR')",
+            name="users_user_type_check",
+        ),
+        {"schema": "core"},
+    )
 
     user_id: Mapped[int] = mapped_column(
         BigInteger,
@@ -29,7 +35,7 @@ class User(Base):
     )
 
     user_type: Mapped[str] = mapped_column(
-        String,
+        String(20),
         nullable=False,
         server_default=text("'MOVIELENS'"),
     )
@@ -50,12 +56,12 @@ class User(Base):
     )
 
     zip_code: Mapped[str | None] = mapped_column(
-        String,
+        String(20),
         nullable=True,
     )
 
     display_name: Mapped[str | None] = mapped_column(
-        String,
+        String(120),
         nullable=True,
     )
 

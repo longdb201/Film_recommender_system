@@ -16,7 +16,7 @@ class Genre(Base):
     )
 
     name: Mapped[str] = mapped_column(
-        String,
+        String(50),
         nullable=False,
         unique=True,
     )

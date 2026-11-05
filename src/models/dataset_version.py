@@ -3,7 +3,7 @@ from typing import Any
 
 from sqlalchemy import BigInteger, String, DateTime, text
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.models.base import Base
 
@@ -43,4 +43,12 @@ class DatasetVersion(Base):
         DateTime(timezone=True),
         nullable=False,
         server_default=text("NOW()"),
+    )
+
+    dataset_interactions: Mapped[list["DatasetInteraction"]] = relationship(
+        back_populates="dataset_version",
+    )
+
+    model_runs: Mapped[list["ModelRun"]] = relationship(
+        back_populates="dataset_version",
     )

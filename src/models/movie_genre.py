@@ -11,7 +11,10 @@ class MovieGenre(Base):
 
     movie_id: Mapped[int] = mapped_column(
         BigInteger,
-        ForeignKey("core.movies.movie_id"),
+        ForeignKey(
+            "core.movies.movie_id",
+            ondelete="CASCADE",
+        ),
         primary_key=True,
     )
 

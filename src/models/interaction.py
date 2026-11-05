@@ -95,13 +95,13 @@ class Interaction(Base):
     )
 
     event_type: Mapped[str] = mapped_column(
-        String,
+        String(30),
         nullable=False,
         server_default=text("'RATING'"),
     )
 
     rating: Mapped[Decimal | None] = mapped_column(
-        Numeric,
+        Numeric(2, 1),
         nullable=True,
     )
 
@@ -111,7 +111,7 @@ class Interaction(Base):
     )
 
     source: Mapped[str] = mapped_column(
-        String,
+        String(20),
         nullable=False,
         server_default=text("'MOVIELENS'"),
     )
@@ -123,7 +123,7 @@ class Interaction(Base):
     )
 
     source_record_key: Mapped[str | None] = mapped_column(
-        String,
+        String(120),
         nullable=True,
         unique=True,
     )
@@ -151,4 +151,8 @@ class Interaction(Base):
 
     simulation_run: Mapped["SimulationRun | None"] = relationship(
         back_populates="interactions",
+    )
+
+    dataset_interactions: Mapped[list["DatasetInteraction"]] = relationship(
+        back_populates="interaction",
     )
