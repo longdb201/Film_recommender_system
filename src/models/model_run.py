@@ -4,6 +4,7 @@ from typing import Any
 from sqlalchemy import (
     BigInteger,
     String,
+    Text,
     DateTime,
     ForeignKey,
     CheckConstraint,
@@ -64,6 +65,16 @@ class ModelRun(Base):
         String(20),
         nullable=False,
         server_default=text("'PENDING'"),
+    )
+
+    artifact_path: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
+    )
+
+    error_message: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
     )
 
     started_at: Mapped[datetime | None] = mapped_column(

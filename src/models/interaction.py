@@ -143,12 +143,6 @@ class Interaction(Base):
         back_populates="interactions",
     )
 
-    simulation_run_id: Mapped[int | None] = mapped_column(
-        BigInteger,
-        ForeignKey("sim.simulation_runs.simulation_run_id"),
-        nullable=True,
-    )
-
     simulation_run: Mapped["SimulationRun | None"] = relationship(
         back_populates="interactions",
     )

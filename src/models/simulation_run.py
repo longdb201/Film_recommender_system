@@ -5,6 +5,7 @@ from sqlalchemy import (
     BigInteger,
     Integer,
     String,
+    Text,
     DateTime,
     CheckConstraint,
     text,
@@ -58,6 +59,17 @@ class SimulationRun(Base):
         JSONB,
         nullable=False,
         server_default=text("'{}'::jsonb"),
+    )
+
+    result: Mapped[dict[str, Any]] = mapped_column(
+        JSONB,
+        nullable=False,
+        server_default=text("'{}'::jsonb"),
+    )
+
+    error_message: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
     )
 
     started_at: Mapped[datetime | None] = mapped_column(
